@@ -1,0 +1,9 @@
+[Unit]
+Description=Run reelsmith every 3 hours (8 reels a day)
+
+[Timer]
+OnCalendar=*-*-* 00/3:00:00
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

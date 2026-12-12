@@ -1,0 +1,36 @@
+# Copy to config.toml and edit. Every key can also be set with an environment variable
+# REELSMITH_<KEY> (upper case), e.g. REELSMITH_BUFFER=5.
+
+[channel]
+handle = "@your_channel"          # used in captions ("Follow @your_channel …")
+series = "What If…"               # episode label: "What If… #12"
+language = "English"
+
+[make]
+model = "claude-fable-5-2"        # model for the headless Claude Code session that makes each reel
+buffer = 3                        # finished reels kept ready ahead of the next post
+timeout_min = 80                  # one reel usually takes 10-15 min
+ideas = "prompts/ideas.md"        # your idea bank (premise + twist per line)
+captions = "prompts/captions.md"  # caption rules
+chrome = "google-chrome"          # Chrome/Chromium binary used for rendering
+
+[post]
+# How finished reels get published:
+#   "manual"  – nothing is uploaded; reels wait in reels/<date>/<n>/ and `reelsmith.py post` lists them
+#   "graph"   – Instagram Graph API (Business/Creator account, needs public_base_url, see README)
+#   "webhook" – POST {video, cover, caption, hook, episode} to your own uploader / browser agent
+backend = "manual"
+gap_min = 2                       # pause between posts when `post` publishes several
+
+[post.graph]
+ig_user_id = ""                   # numeric Instagram user id
+access_token_env = "IG_ACCESS_TOKEN"  # name of the env var that holds the long-lived token
+public_base_url = ""              # where <repo>/reels/ is served over HTTPS, e.g. https://cdn.example.com/reels
+api_version = "v21.0"
+
+[post.webhook]
+url = ""                          # receives JSON, should answer {"posted": true, "url": "..."}
+timeout_min = 40
+
+[notify]
+url = ""                          # optional: failures are POSTed here as plain text (ntfy.sh, Slack, …)

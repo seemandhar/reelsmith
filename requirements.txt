@@ -1,0 +1,5 @@
+playwright>=1.45
+numpy
+soundfile
+pillow
+kokoro-onnx      # fallback / Hindi voice (CPU)

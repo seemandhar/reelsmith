@@ -1,0 +1,10 @@
+[Unit]
+Description=reelsmith tick: post one reel, then refill the queue
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/reelsmith
+# claude, tmux, ffmpeg and Chrome must be on this PATH
+Environment=PATH=%h/reelsmith/bin:%h/.local/bin:%h/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/reelsmith/.venv/bin/python %h/reelsmith/reelsmith.py tick
+TimeoutStartSec=170min

@@ -1,0 +1,13 @@
+config.toml
+reels/
+logs/
+history.jsonl
+.venv/
+tts-env/
+bin/
+voice/
+__pycache__/
+.*.lock
+.env
+*.credentials
+.ig-credentials
